@@ -1,0 +1,29 @@
+{
+  "stages": [
+    {
+      "label": "01 · 入门指南",
+      "directory": "01-入门指南",
+      "count": 1
+    },
+    {
+      "label": "02 · 美股入门",
+      "directory": "02-美股入门",
+      "count": 252
+    },
+    {
+      "label": "03 · 期权进阶",
+      "directory": "03-期权进阶",
+      "count": 249
+    },
+    {
+      "label": "04 · 加密货币",
+      "directory": "04-加密货币",
+      "count": 234
+    },
+    {
+      "label": "05 · 术语示例",
+      "directory": "05-术语示例",
+      "count": 1
+    }
+  ]
+}

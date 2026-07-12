@@ -1,0 +1,20 @@
+{
+  "name": "investing-reader",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "import:content": "node scripts/import-content.mjs",
+    "predev": "node scripts/import-content.mjs",
+    "prebuild": "node scripts/import-content.mjs",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.41.3",
+    "astro": "^7.0.2",
+    "sharp": "^0.34.5"
+  }
+}
