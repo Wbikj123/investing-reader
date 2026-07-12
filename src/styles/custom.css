@@ -1,17 +1,24 @@
 /* System font stack + Astro-docs-like reading comfort */
 :root {
   --sl-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    'Noto Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --sl-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     'Courier New', monospace;
 }
 
-/* Slightly calmer content measure (close to Astro docs) */
+/* Reading comfort */
 .sl-markdown-content {
   line-height: 1.75;
+  word-break: break-word;
+  overflow-wrap: anywhere;
 }
 
-/* Sidebar: keep long Chinese titles readable */
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  line-height: 1.3;
+  scroll-margin-top: 5rem;
+}
+
+/* Sidebar: long Chinese titles */
 nav.sidebar a {
   line-height: 1.35;
 }
@@ -27,4 +34,77 @@ nav.sidebar a {
 
 #continue-reading-card a {
   font-weight: 600;
+}
+
+/* ---------- Mobile reading experience ---------- */
+@media (max-width: 50rem) {
+  /* Larger tap targets for sidebar links */
+  nav.sidebar a {
+    min-height: 2.5rem;
+    padding-block: 0.45rem;
+  }
+
+  /* Body text a bit larger on phones */
+  .sl-markdown-content {
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  .sl-markdown-content :is(p, li) {
+    margin-block: 0.65em;
+  }
+
+  /* Avoid horizontal overflow from long words / links */
+  .sl-markdown-content pre,
+  .sl-markdown-content code,
+  .sl-markdown-content a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sl-markdown-content pre {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Prev / next: stack for thumb reach */
+  .pagination-links {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .pagination-links > a {
+    width: 100%;
+  }
+
+  /* Hero actions on splash home */
+  .hero .actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero .actions a {
+    min-height: 2.75rem;
+  }
+
+  /* Comfortable content padding on narrow screens */
+  .main-frame {
+    padding-inline: max(0.75rem, env(safe-area-inset-left))
+      max(0.75rem, env(safe-area-inset-right));
+  }
+}
+
+/* Very small phones */
+@media (max-width: 22rem) {
+  .sl-markdown-content {
+    font-size: 1rem;
+  }
+}
+
+/* Prefer readable text when user enables larger system text */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

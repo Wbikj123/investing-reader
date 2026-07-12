@@ -10,7 +10,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "deploy:cf": "npm run build && npx wrangler pages deploy dist --project-name=investing-reader"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.3",
